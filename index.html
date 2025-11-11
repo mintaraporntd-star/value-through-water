@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>คุณค่าผ่านสายน้ำ - ILS</title>
+  <style>
+    body {
+      font-family: "Prompt", sans-serif;
+      background: linear-gradient(180deg, #e0f7fa, #ffffff);
+      text-align: center;
+      color: #01579b;
+      padding: 40px;
+    }
+    h1 { font-size: 2.5em; }
+    p { font-size: 1.2em; color: #0277bd; }
+    button {
+      background: #0288d1;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 8px;
+      font-size: 1em;
+      cursor: pointer;
+    }
+    .chatbox {
+      margin-top: 30px;
+      background: #ffffffcc;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      width: 80%;
+      max-width: 500px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+  </style>
+</head>
+<body>
+  <h1>คุณค่าผ่านสายน้ำ</h1>
+  <p>AI พูดคุยเรื่องการสอนว่ายน้ำอย่างนุ่มนวล โดยทีมครูมืออาชีพ ILS</p>
+
+  <div class="chatbox">
+    <p><b>ฮกหลง (AI):</b> น้ำคือครูที่อ่อนโยนที่สุดในโลกครับ 🌊</p>
+  </div>
+
+  <button onclick="alert('ขอบคุณที่เข้ามาเรียนรู้กับทีม ILS ครับ!')">
+    เริ่มพูดคุยกับฮกหลง
+  <div class="chatbox">
+  <p><b>ฮกหลง (AI):</b> สวัสดีครับ ยินดีต้อนรับสู่ “คุณค่าผ่านสายน้ำ” 🌊</p>
+</div>
+
+<div class="user-input">
+  <input type="text" id="userMessage" placeholder="พิมพ์ข้อความถึงฮกหลง..." />
+  <button onclick="sendMessage()">ส่ง</button>
+</div>
+
+<script>
+function sendMessage() {
+  const input = document.getElementById("userMessage");
+  const chatbox = document.querySelector(".chatbox");
+
+  if (input.value.trim() !== "") {
+    // ข้อความจากผู้ใช้
+    const userMsg = document.createElement("p");
+    userMsg.innerHTML = "<b>คุณ:</b> " + input.value;
+    chatbox.appendChild(userMsg);
+
+    // ตอบกลับจาก AI แบบจำลอง
+    const aiMsg = document.createElement("p");
+    aiMsg.innerHTML = "<b>ฮกหลง (AI):</b> " + getAIResponse(input.value);
+    chatbox.appendChild(aiMsg);
+
+    input.value = "";
+    chatbox.scrollTop = chatbox.scrollHeight;
+  }
+}
+
+function getAIResponse(message) {
+  message = message.toLowerCase();
+  if (message.includes("สวัสดี")) return "สวัสดีครับ วันนี้อยากเรียนรู้เรื่องการว่ายน้ำอะไรดีครับ?";
+  if (message.includes("หายใจ")) return "การหายใจเป็นหัวใจของการว่ายน้ำเลยครับ ต้องผ่อนคลายก่อนเสมอ";
+  if (message.includes("ครู")) return "ทีมครู ILS ของเราทุกคนอบอุ่นและใจดีมากครับ 💙";
+  return "ฮกหลงยังเรียนรู้ไม่หมด แต่จะตั้งใจพัฒนาเพื่อช่วยเด็กๆ ให้ดีที่สุดครับ!";
+}
+</script>.user-input {
+  margin-top: 20px;
+}
+.user-input input {
+  width: 60%;
+  padding: 10px;
+  border: 1px solid #0288d1;
+  border-radius: 8px;
+}
+.user-input button {
+  margin-left: 10px;
+  background: #0288d1;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 8px;
+  cursor: pointer;
+}/* ใส่ใน <style> ของ team.html */
+.btn-back {
+  display: inline-block;
+  margin: 10px 0 0 20px;
+  padding: 8px 12px;
+  background: transparent;
+  color: #005f8d;
+  border: 2px solid #cfeaf8;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+}
+.btn-back:hover { background:#eaf6ff; }<!-- ปุ่มดูทีมครู — วางตรงที่ต้องการบน index.html -->
+<a href="team.html" class="btn-team">ดูทีมครูของเรา</a>
+</body>
+</html>
